@@ -5,6 +5,8 @@
 
 **版本** V1.0.0　|　**形态** 单文件网页应用（离线）　|　**许可** MIT　|　**适用** 既有建筑（砌体、混凝土、钢结构）加固改造设计项目
 
+**仓库** [GitHub](https://github.com/bragon1213/reinforced-design-workbench)　|　[Gitee 镜像](https://gitee.com/bragon/reinforced-design-workbench)（国内访问更快，内容同步）
+
 ---
 
 ## 一、这是什么
@@ -250,9 +252,10 @@ V1.0/
 
 ## 十五、获取与反馈
 
-- 代码仓库：<https://github.com/bragon1213/reinforced-design-workbench>
-- 在线体验：<https://bragon1213.github.io/reinforced-design-workbench/>（静态页面，数据仍只存本机浏览器）
+- 代码仓库（GitHub）：<https://github.com/bragon1213/reinforced-design-workbench>
+- 代码仓库（Gitee 镜像）：<https://gitee.com/bragon/reinforced-design-workbench>　国内访问更快，内容与 GitHub 同步
+- 在线体验：<https://bragon1213.github.io/reinforced-design-workbench/>（静态页面，数据仍只存本机浏览器；国内加载偏慢，如打不开可直接 clone 到内网自建，见部署教程）
 - 开发者：宋滔　江苏省城市规划设计研究院有限公司
 - 邮箱：10173097@qq.com
-- 问题反馈：请附浏览器版本、操作步骤、导出 JSON（脱敏后）与截图；也可直接在仓库提 Issue
+- 问题反馈：请附浏览器版本、操作步骤、导出 JSON（脱敏后）与截图；GitHub／Gitee 均可提 Issue
 - 欢迎补充地方标准、审查要点与条文出处——你补的一条规范，可能就是下一个人的捷径
