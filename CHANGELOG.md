@@ -7,6 +7,10 @@
 
 ## [Unreleased]
 
+### 新增
+
+- **发行版直下附件**：`v1.0.0` 发行版新增单文件附件 `reinforced-design-workbench_V1.0.0.html`（8.24 MB，与仓库 `src/` 内构建字节一致），GitHub 与 Gitee 双站均可直接下载后双击使用，无需 clone；README 首段与「快速开始」同步给出下载入口。
+
 ### 变更
 
 - **双站发布**：仓库同步至 Gitee（<https://gitee.com/bragon/reinforced-design-workbench>），README 首段与「获取与反馈」补充国内镜像地址；主仓库仍为 GitHub，两边提交保持一致。

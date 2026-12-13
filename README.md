@@ -7,6 +7,8 @@
 
 **仓库** [GitHub](https://github.com/bragon1213/reinforced-design-workbench)　|　[Gitee 镜像](https://gitee.com/bragon/reinforced-design-workbench)（国内访问更快，内容同步）
 
+**直接下载** [GitHub 发行版](https://github.com/bragon1213/reinforced-design-workbench/releases/download/v1.0.0/reinforced-design-workbench_V1.0.0.html)　|　[Gitee 发行版](https://gitee.com/bragon/reinforced-design-workbench/releases/download/v1.0.0/reinforced-design-workbench_V1.0.0.html)（`reinforced-design-workbench_V1.0.0.html`，8.24 MB，下载后双击即用）
+
 ---
 
 ## 一、这是什么
@@ -43,10 +45,11 @@
 
 ## 三、快速开始
 
-1. **打开**：双击 `src/既有结构加固改造设计项目全流程推进工作台V1.0.html`，用 Chrome 或 Edge 打开，无需安装。
-2. **建项目**：顶部「新建项目」→ 左侧「阶段 1 策划」→ 依次填四步（资料核查 → 项目概况 → 改造策略判定 → 确定设计依据）。
-3. **往下走**：当前阶段必填项填完并「完成本阶段」后，下一阶段解锁；阶段 2 起，建筑概况、鉴定类型、设计参数按规则自动带入。
-4. **出成果**：阶段 1／2 出任务书，阶段 3 出 PKPM 参数包与校核表，阶段 5 出交底记录，总览出归档表。
+1. **取文件**：从 [Releases](https://github.com/bragon1213/reinforced-design-workbench/releases/tag/v1.0.0) 下载 `reinforced-design-workbench_V1.0.0.html`（国内可用 [Gitee 发行版](https://gitee.com/bragon/reinforced-design-workbench/releases/tag/v1.0.0)）；也可 clone 仓库后直接用 `src/既有结构加固改造设计项目全流程推进工作台V1.0.html`——两者是同一个文件，字节一致。
+2. **打开**：双击该 HTML，用 Chrome 或 Edge 打开，无需安装、无需联网。
+3. **建项目**：顶部「新建项目」→ 左侧「阶段 1 策划」→ 依次填四步（资料核查 → 项目概况 → 改造策略判定 → 确定设计依据）。
+4. **往下走**：当前阶段必填项填完并「完成本阶段」后，下一阶段解锁；阶段 2 起，建筑概况、鉴定类型、设计参数按规则自动带入。
+5. **出成果**：阶段 1／2 出任务书，阶段 3 出 PKPM 参数包与校核表，阶段 5 出交底记录，总览出归档表。
 
 > **建议以本地静态服务器或内网 http 方式访问**。部分浏览器对 `file://` 协议下的 IndexedDB 有限制，会影响到「资料核查」中关联本机文件的存储；直接用 `file://` 打开时主流程与全部导出功能不受影响。详见 [docs/部署教程.md](docs/部署教程.md)。
 
@@ -252,6 +255,8 @@ V1.0/
 
 ## 十五、获取与反馈
 
+- 下载即用（GitHub）：<https://github.com/bragon1213/reinforced-design-workbench/releases/tag/v1.0.0> → 附件 `reinforced-design-workbench_V1.0.0.html`
+- 下载即用（Gitee，国内更快）：<https://gitee.com/bragon/reinforced-design-workbench/releases/tag/v1.0.0> → 附件 `reinforced-design-workbench_V1.0.0.html`
 - 代码仓库（GitHub）：<https://github.com/bragon1213/reinforced-design-workbench>
 - 代码仓库（Gitee 镜像）：<https://gitee.com/bragon/reinforced-design-workbench>　国内访问更快，内容与 GitHub 同步
 - 在线体验：<https://bragon1213.github.io/reinforced-design-workbench/>（静态页面，数据仍只存本机浏览器；国内加载偏慢，如打不开可直接 clone 到内网自建，见部署教程）
