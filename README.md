@@ -157,7 +157,7 @@
 
 ```
 V1.0/
-├── LICENSE                 # MIT 许可正文
+├── LICENSE                 # MIT 许可正文（英文，具法律效力）
 ├── README.md               # 本文件
 ├── CHANGELOG.md            # 版本变更记录
 ├── CONTRIBUTING.md         # 贡献指南、代码规范、贡献授权说明
@@ -172,6 +172,7 @@ V1.0/
 │   ├── 功能说明.md
 │   ├── 规范依据.md
 │   ├── 演示PPT_V1.0.html
+│   ├── LICENSE-中文说明.md
 │   └── licenses/
 │       └── Apache-2.0.txt
 └── examples/
@@ -249,8 +250,9 @@ V1.0/
 
 ## 十五、获取与反馈
 
-- 代码仓库：`github.com/bragon1213`（在线体验见仓库 Pages 页面）
+- 代码仓库：<https://github.com/bragon1213/reinforced-design-workbench>
+- 在线体验：<https://bragon1213.github.io/reinforced-design-workbench/>（静态页面，数据仍只存本机浏览器）
 - 开发者：宋滔　江苏省城市规划设计研究院有限公司
 - 邮箱：10173097@qq.com
-- 问题反馈：请附浏览器版本、操作步骤、导出 JSON（脱敏后）与截图
+- 问题反馈：请附浏览器版本、操作步骤、导出 JSON（脱敏后）与截图；也可直接在仓库提 Issue
 - 欢迎补充地方标准、审查要点与条文出处——你补的一条规范，可能就是下一个人的捷径
