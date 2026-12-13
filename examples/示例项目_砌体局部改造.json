@@ -1,0 +1,81 @@
+{
+  "v": 1,
+  "projects": [
+    {
+      "id": "p_example_masonry_001",
+      "created": "2025-11-27T09:12:30.000Z",
+      "updated": "2025-11-27T15:40:02.000Z",
+      "stage": 1,
+      "closed": false,
+      "data": {
+        "s1z": {
+          "t2_1": "有",
+          "t2_2": "有",
+          "t2_3": "无",
+          "t2_4": "有",
+          "t2_5": "不涉及",
+          "t2_6": "无"
+        },
+        "s1a": {
+          "projName": "示例·××新村12号楼加固改造",
+          "location": "南京市鼓楼区",
+          "origUse": "住宅",
+          "buildYear": "1988",
+          "floorsUp": "6",
+          "floorsDown": "0",
+          "height": "18.6",
+          "area": "2860",
+          "history": "1988年建成投入使用，原为6层砖混住宅，一梯两户。2012年屋面做过防水翻修，未进行过结构改造；现场查勘发现部分外墙窗下墙有斜裂缝，二层个别圈梁底面有细微裂缝。",
+          "structSystem": "砌体结构",
+          "gradeMasonry": "非抗震",
+          "seismicCat": "标准设防类",
+          "structMaterial": "砌体",
+          "workYears": "原设计50年，1988年建成，已使用38年，剩余使用年限为12年",
+          "workYears__chg": "A类建筑-30年",
+          "foundationGrade": "丙级",
+          "foundation": "天然地基",
+          "seismicIntensity": "7度(0.10g)",
+          "seismicGroup": "第一组",
+          "siteCategory": "Ⅱ类",
+          "structureSafeLevel": "二级",
+          "windPressure": "0.40",
+          "groundRough": "B类",
+          "snowPressure": "0.65",
+          "scope": "一层局部改为社区养老服务用房：拆除1~2轴间两道非承重隔墙，局部开设门洞（洞口宽1.2m），新增轻质隔墙划分房间；外立面仅做涂料翻新，不改变立面形式；不新增电梯，不加层、不扩建。",
+          "reinforce": "对开洞部位及受影响墙段采用钢筋混凝土板墙双面加固；裂缝墙段压力灌浆后挂网抹面；二层个别圈梁底面粘贴碳纤维布补强。不涉及结构体系改变，不涉及地基基础加固。",
+          "overlimitYn": "否"
+        },
+        "s1b": {
+          "t3_1": "是",
+          "t3_2": "是",
+          "t3_3": "是",
+          "t3_4": "是",
+          "t3_5": "是",
+          "t3_6": "是",
+          "t3_7": "是"
+        },
+        "s1c": {},
+        "s2": {
+          "appraisalType": ["安全性鉴定"],
+          "safetyStandard": "原设计标准",
+          "appraisalClass": "A类建筑-30年",
+          "otherStandard": "《江苏省既有建筑改造和加固工程结构施工图设计文件技术审查要点》（2025年版）",
+          "scopeAll": "局部范围（另注明）",
+          "scopeDetail": "一层1~2轴、A~C轴范围内的墙体、圈梁及受影响楼板；与开洞墙段相连的上下层墙段、相邻横墙各一开间；不含地基基础。",
+          "foundationCheck": "否",
+          "materialTest": "是",
+          "drawingRecovery": "不需要绘制，需要现场复核",
+          "reportDepth": "详细鉴定（满足施工图设计）",
+          "reportContent": "报告应含：墙体砂浆强度推定、砖强度推定、裂缝成因分析、开洞后墙体承载力验算、加固建议及构造要求。",
+          "needRecheck": "否",
+          "note": "现场如发现图纸与现状不符或存在严重质量缺陷，及时与业主、设计单位联系。"
+        },
+        "s3": {
+          "workLife": "A类建筑-30年",
+          "seismicReduce": "0.85"
+        }
+      },
+      "exceptions": []
+    }
+  ]
+}

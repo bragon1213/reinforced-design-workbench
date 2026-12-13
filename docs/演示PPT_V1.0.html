@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>「人工智能+既有结构加固改造设计」探索 · 工作台 V1.0</title>
+<style>
+  :root{
+    --ink:#16202B; --ink-2:#3B4757; --ink-3:#717E8C;
+    --bg:#FAF8F2; --paper:#FFFFFF; --line:#DED9CE;
+    --navy:#12304F; --navy-2:#1E4E78; --navy-3:#2C608C;
+    --amber:#A96F26; --amber-bg:#F3E7D3;
+    --green:#3D6B4F; --red:#9B3B32;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#0B1A28;overflow:hidden}
+  body{font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif;color:var(--ink)}
+  #stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .slide{position:absolute;inset:0;padding:50px 64px 40px;background:var(--bg);display:none;flex-direction:column;overflow:hidden}
+  .slide.on{display:flex}
+
+  .hd{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:11px;font-size:12px;letter-spacing:.12em;color:var(--ink-3)}
+  .hd b{color:var(--navy);font-weight:700;letter-spacing:.08em}
+  .hd .r{letter-spacing:.04em}
+
+  h2{margin:20px 0 0;font-size:33px;line-height:1.28;font-weight:700;letter-spacing:-.02em}
+  h2 em{font-style:normal;color:var(--amber)}
+  .lead{margin:9px 0 0;font-size:15px;line-height:1.7;color:var(--ink-2);max-width:1050px}
+  .body{flex:1 1 auto;display:flex;gap:22px;margin-top:22px;min-height:0}
+  .note{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.6;color:var(--ink-3)}
+  .note b{color:var(--ink-2);font-weight:600}
+
+  /* 封面 */
+  .cover{background:linear-gradient(135deg,#0C2338 0%,#12395A 52%,#1E5178 100%);color:#fff;padding:0;justify-content:center}
+  .cover .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:64px 64px;opacity:.55}
+  .cover .inner{position:relative;padding:0 84px}
+  .cover .org{font-size:13px;letter-spacing:.22em;color:#BCD2E4;margin-bottom:26px}
+  .cover .org span{display:inline-block;border-left:2px solid #C08A45;padding-left:12px}
+  .cover h1{margin:0;font-size:54px;line-height:1.24;font-weight:800;letter-spacing:-.02em}
+  .cover h1 small{display:block;font-size:29px;font-weight:600;color:#DCE9F4;margin-top:14px;letter-spacing:.02em}
+  .cover .rule{width:88px;height:3px;background:#C08A45;margin:28px 0 22px}
+  .cover .sub{font-size:16.5px;line-height:1.9;color:#D5E4F1}
+  .cover .meta{position:absolute;left:84px;right:84px;bottom:50px;display:flex;justify-content:space-between;font-size:12.5px;color:#9FBBD2;letter-spacing:.06em;border-top:1px solid rgba(255,255,255,.16);padding-top:14px}
+
+  /* 通用组件 */
+  .k{display:inline-block;padding:2px 8px;border:1px solid var(--line);border-radius:2px;font-size:11.5px;color:var(--ink-2);background:#fff}
+  .tag{display:inline-block;padding:4px 9px;border-radius:2px;font-size:12px;background:#EEF2F6;color:var(--navy);border:1px solid #DCE5ED}
+  .tag.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+
+  .col{flex:1 1 0;display:flex;flex-direction:column;gap:10px}
+  .card{background:var(--paper);border:1px solid var(--line);padding:18px}
+  .card h4{margin:0 0 10px;font-size:14.5px;color:var(--navy);letter-spacing:.02em}
+  .card p{margin:0;font-size:12.8px;line-height:1.75;color:var(--ink-2)}
+  .card p+p{margin-top:8px}
+
+  ul.dot{margin:0;padding:0;list-style:none}
+  ul.dot li{position:relative;padding-left:14px;font-size:12.8px;line-height:1.95;color:var(--ink-2)}
+  ul.dot li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;background:var(--navy-3);border-radius:50%}
+
+  .flow{display:flex;align-items:stretch;gap:8px;flex-wrap:nowrap;width:100%}
+  .flow .box{background:#fff;border:1px solid var(--line);border-top:3px solid var(--navy);padding:12px 13px;flex:1 1 0;min-width:0}
+  .flow .box .t{font-size:13.5px;font-weight:700;color:var(--navy);line-height:1.4}
+  .flow .box .d{font-size:11.8px;color:var(--ink-3);line-height:1.75;margin-top:5px}
+  .flow .ar{flex:0 0 12px;color:#B9C4CF;font-size:13px;text-align:center;align-self:center}
+
+  table{width:100%;border-collapse:collapse;font-size:12.6px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55}
+  thead th{background:#EFF2F5;color:var(--navy);font-weight:700;font-size:12px;letter-spacing:.04em;border-bottom:1px solid #CFD8E0}
+  td.num{color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .card table td{padding:7px 6px}
+  tbody tr:last-child td{border-bottom:none}
+
+  .stat{display:flex;align-items:baseline;gap:8px}
+  .stat .v{font-size:62px;font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--navy);font-variant-numeric:tabular-nums}
+  .stat .u{font-size:15px;color:var(--ink-3)}
+
+  .kv{display:grid;grid-template-columns:96px 1fr;gap:8px 14px;font-size:12.6px;line-height:1.7;color:var(--ink-2);margin:0}
+  .kv dt{color:var(--ink-3);font-size:12px;letter-spacing:.04em}
+  .kv dd{margin:0}
+
+  .closing{background:linear-gradient(135deg,#0C2338,#163E60 60%,#22557E);color:#fff;justify-content:center;align-items:flex-start;padding:0 92px}
+  .closing .q{font-size:39px;line-height:1.5;font-weight:700;letter-spacing:-.01em}
+  .closing .q span{color:#E7C48C}
+  .closing .s{margin-top:24px;font-size:16px;line-height:1.95;color:#C9DCEB}
+  .closing .sign{margin-top:40px;font-size:12.5px;color:#9FBBD2;letter-spacing:.08em;border-top:1px solid rgba(255,255,255,.18);padding-top:14px;width:430px}
+
+  .pno{position:absolute;right:64px;bottom:18px;font-size:11px;color:#A6AFAF;letter-spacing:.1em}
+  #hint{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);font-size:11.5px;color:#7E93A5;letter-spacing:.06em;user-select:none}
+  #bar{position:fixed;left:0;top:0;height:2px;background:#C08A45;width:0;transition:width .25s ease}
+
+  @media print{
+    html,body{background:#fff;overflow:visible;height:auto}
+    #hint,#bar{display:none}
+    #stage{position:static;transform:none!important;width:1280px;height:auto;box-shadow:none;margin:0}
+    .slide{position:relative;display:flex!important;width:1280px;height:720px;page-break-after:always;break-after:page}
+    @page{size:1280px 720px;margin:0}
+  }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="stage">
+
+<!-- 1 封面 -->
+<section class="slide cover on">
+  <div class="grid"></div>
+  <div class="inner">
+    <div class="org"><span>江苏省城市规划设计研究院有限公司　·　省加固年会</span></div>
+    <h1>「人工智能＋既有结构加固改造设计」探索
+      <small>既有结构加固改造设计项目全流程工作台　V1.0</small>
+    </h1>
+    <div class="rule"></div>
+    <div class="sub">把六个阶段做成一条有先后约束的工作流，把一个项目的数据只录一次，<br>把设计参数直接交给 PKPM Agent——工具不替代判断，只接手重复劳动。</div>
+  </div>
+  <div class="meta">
+    <span>宋　滔　｜　结构设计</span>
+    <span>2026.12　｜　MIT 开源　｜　离线单文件</span>
+  </div>
+</section>
+
+<!-- 2 AI 时代 -->
+<section class="slide">
+  <div class="hd"><span><b>一、AI 时代</b>　建筑行业应用现状</span><span class="r">AI 工作台 · 从「问答」到「干活」</span></div>
+  <h2>通用大模型不缺能力，缺的是<em>「把活干完」的工位</em></h2>
+  <p class="lead">工程设计的输入是图纸、报告、规范和历史项目，输出是要签字盖章的文件。问答式对话能把话说清楚，但接不住这条链。</p>
+
+  <div class="body">
+    <div class="col" style="flex:0 0 372px">
+      <div class="card" style="border-top:3px solid var(--red);padding:20px 20px 18px">
+        <h4>传统用法：每一轮都从零开始</h4>
+        <ul class="dot">
+          <li>反复交代项目背景、结构体系、改造范围</li>
+          <li>手工粘贴图纸说明与鉴定报告段落</li>
+          <li>只得到文字回答，流程仍靠人脑串</li>
+          <li>结论留不在项目里，下一个人接不上</li>
+        </ul>
+      </div>
+      <div class="card" style="flex:1;background:#F3F5F7">
+        <h4>症结不在模型，在承载方式</h4>
+        <p>没有项目容器、没有阶段边界、没有可复用的工作流，也没有能真正改模型的工具接口。所以 AI 只能停在“建议”，进不到“交付”。</p>
+        <p style="margin-top:12px;font-size:12.2px;color:var(--ink-3);letter-spacing:.04em">要补的四件事</p>
+        <ul class="dot" style="margin-top:4px">
+          <li>把项目做成容器：一个项目一份数据，能存、能带走</li>
+          <li>把阶段做成约束：先后有序，缺项走不下去</li>
+          <li>把参数做成接口：能落到 PKPM，而不只是写在纸上</li>
+          <li>把产出做成文件：任务书、记录、归档直接可用</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col" style="flex:1 1 auto">
+      <div class="card" style="flex:1;border-top:3px solid var(--navy)">
+        <h4>AI 工作台：一个界面，收拢五件事</h4>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px">
+          <div class="tag" style="text-align:center">项目文件</div>
+          <div class="tag" style="text-align:center">专业知识库</div>
+          <div class="tag" style="text-align:center">AI 能力</div>
+          <div class="tag" style="text-align:center">外部工具</div>
+          <div class="tag" style="text-align:center">预制工作流</div>
+          <div class="tag" style="text-align:center">任务管理</div>
+          <div class="tag" style="text-align:center">本地存储</div>
+          <div class="tag" style="text-align:center">历史项目</div>
+        </div>
+        <p style="margin-top:14px">工程师在台面上发起任务、看运行进度、审核批注成果、导出归档，<b style="color:var(--navy)">全过程可追溯</b>。AI 从“回答一个问题”变成“推进一个项目”。</p>
+        <div style="margin-top:14px;padding:12px 14px;background:#EEF3F7;border-left:3px solid var(--navy-3);font-size:12.6px;line-height:1.8;color:var(--ink-2)">
+          落地判断标准只有一条：<b>产出物能不能直接进项目流程</b>——任务书能不能下发、参数能不能写进模型、记录能不能归档。
+        </div>
+        <table style="margin-top:14px;font-size:12.2px">
+          <thead><tr><th style="width:96px">维度</th><th>对话式用法</th><th>工作台</th></tr></thead>
+          <tbody>
+            <tr><td>上下文</td><td class="num">每轮重新交代</td><td>项目数据常驻，阶段继承</td></tr>
+            <tr><td>流程</td><td class="num">靠人记、靠自己串</td><td>六阶段时序约束，缺项拦停</td></tr>
+            <tr><td>工具</td><td class="num">无，只出文字</td><td>参数包 + Agent 写回模型</td></tr>
+            <tr><td>留痕</td><td class="num">对话记录，难以归档</td><td>项目 JSON、文书、校核表可归档</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="note">本页对应年会汇报「一、AI时代」与「二、形成工作流」两节的问题提出部分。</div>
+</section>
+
+<!-- 3 工作流 -->
+<section class="slide">
+  <div class="hd"><span><b>二、AI＋既有结构加固设计</b>　整理工作流</span><span class="r">先把活理清楚，再谈自动化</span></div>
+  <h2>六个阶段，一条有<em>时序约束</em>的链</h2>
+  <p class="lead">不是六张并列的清单。前一阶段的结论决定后一阶段的范围、依据与参数——这也是返工最常发生的地方。</p>
+
+  <div style="margin-top:20px">
+    <div class="flow">
+      <div class="box"><div class="t">1　策划</div><div class="d">资料核查<br>项目概况<br>改造策略<br>设计依据</div></div>
+      <div class="ar">→</div>
+      <div class="box"><div class="t">2　检测鉴定</div><div class="d">鉴定类型<br>鉴定标准<br>鉴定范围<br>深度要求</div></div>
+      <div class="ar">→</div>
+      <div class="box"><div class="t">3　设计</div><div class="d">确定参数<br>建模分析<br>加固方法<br>交付成果</div></div>
+      <div class="ar">→</div>
+      <div class="box"><div class="t">4　审查论证</div><div class="d">一般要求<br>申报材料要求<br><span style="color:#AEB8C2">合规性关口</span></div></div>
+      <div class="ar">→</div>
+      <div class="box"><div class="t">5　施工</div><div class="d">技术交底<br>施工方案<br>施工工艺<br>检测监测</div></div>
+      <div class="ar">→</div>
+      <div class="box"><div class="t">6　验收</div><div class="d">验收流程<br>验收资料<br><span style="color:#AEB8C2">闭环归档</span></div></div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px">
+    <div class="card" style="padding:14px 16px"><h4>阶段边界</h4><p>每个阶段回答一个问题：现状够不够清楚、鉴定委托有没有边界、参数取值有没有依据、报审要件齐不齐。</p></div>
+    <div class="card" style="padding:14px 16px"><h4>数据流向</h4><p>项目概况、结构体系、后续工作年限一次录入，后续阶段继承并锁定，不允许各写一套。</p></div>
+    <div class="card" style="padding:14px 16px"><h4>责任落点</h4><p>阶段 4 是合规关口，阶段 5 是设计意图落地，阶段 6 是闭环归档——这三处最容易被跳过。</p></div>
+  </div>
+
+  <div style="margin-top:14px;display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start;background:#FBF3E6;border-left:3px solid var(--amber);padding:12px 16px">
+    <div style="font-size:11.5px;letter-spacing:.1em;color:#8A5A1C;font-weight:700;line-height:1.8">三个常见断点</div>
+    <div style="font-size:12.4px;line-height:1.85;color:#5F4620">
+      ① 还没判定改造策略就先委托鉴定 → 鉴定范围反复、任务书重下<br>
+      ② 参数在说明、计算书、模型里各写一套 → 报审退回，逐项对数<br>
+      ③ 交底照抄模板、不接设计实际做法 → 现场按错的做法施工
+    </div>
+  </div>
+
+  <div style="margin-top:auto;display:flex;align-items:center;gap:10px;background:#EEF2F6;border:1px solid #DDE5EC;padding:11px 14px;font-size:12.4px;color:var(--ink-2)">
+    <span style="flex:0 0 auto;color:var(--navy);font-weight:700;letter-spacing:.06em">落在工作台</span>
+    <span>阶段 1：4 张表</span><span style="color:#B9C4CF">·</span>
+    <span>阶段 2：1 张</span><span style="color:#B9C4CF">·</span>
+    <span>阶段 3：1 张</span><span style="color:#B9C4CF">·</span>
+    <span>阶段 4：1 张</span><span style="color:#B9C4CF">·</span>
+    <span>阶段 5：1 张</span><span style="color:#B9C4CF">·</span>
+    <span>阶段 6：2 张</span>
+    <span style="flex:0 0 auto;margin-left:auto;color:var(--amber);font-weight:700">合计 10 张填报表</span>
+  </div>
+  <div class="note" style="margin-top:10px">工作流的价值不在“分了几步”，而在<b>每一步的输入有出处、输出有去处</b>。这一步做在写代码之前。</div>
+</section>
+
+<!-- 4 工作台是什么 -->
+<section class="slide">
+  <div class="hd"><span><b>二、AI＋既有结构加固设计</b>　工作台定位</span><span class="r">是什么 · 做什么 · 凭什么</span></div>
+  <h2>它是结构设计师的<em>全流程管理工具</em>，不是聊天框</h2>
+
+  <div class="body" style="margin-top:18px">
+    <div class="col" style="flex:0 0 520px">
+      <div class="card" style="padding:16px 18px">
+        <h4>是什么</h4>
+        <p>面向结构设计师的既有结构加固改造设计项目全流程管理工具。单文件网页，双击打开即用。</p>
+      </div>
+      <div class="card" style="padding:16px 18px">
+        <h4>做什么</h4>
+        <p>搭建一套具备时序约束的标准化工作流；厘清各阶段任务边界；归集工作要点、规范条文与计算参数；自动输出任务书、专项说明等文书初稿，形成全流程 AI 辅助引导。</p>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:11.9px;line-height:1.95;color:var(--ink-2)">
+          <span style="color:var(--ink-3);letter-spacing:.08em;font-size:11.3px">已落实</span><br>
+          六个阶段 · 十张填报表 · 八类输出物 · 一套 PKPM 参数接口
+        </div>
+      </div>
+      <div class="card" style="flex:1;padding:16px 18px">
+        <h4>为什么是这样一个文件</h4>
+        <ul class="dot">
+          <li>规范与口径来自真实项目，不是通用模板</li>
+          <li>项目数据敏感，能离线、能自查才敢用</li>
+          <li>单文件、无构建，改一处即可全院推广</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col" style="flex:1 1 auto">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1">
+        <div class="card"><h4>01　流程化</h4><p>把任务拆成先后明确的环节，清晰每一步的职责和产出；未完成前置阶段不能跳填。</p><p style="margin-top:8px;color:var(--ink-3);font-size:11.9px">缺项清单、例外说明、阶段解锁都有记录。</p></div>
+        <div class="card"><h4>02　提高效率</h4><p>数据可流转：多种输入方式，按内置逻辑自动填写，减少重复录入与口径冲突。</p><p style="margin-top:8px;color:var(--ink-3);font-size:11.9px">同类型第二栋：18.7 h → 3.5 h。</p></div>
+        <div class="card"><h4>03　产出成果</h4><p>辅助判断参数取值，生成任务书、交底记录、参数包等有实际用途的产出。</p><p style="margin-top:8px;color:var(--ink-3);font-size:11.9px">任务书、交底记录、归档表可直接下发与归档。</p></div>
+        <div class="card"><h4>04　可复用</h4><p>同类项目反复套用；项目 JSON 可迁移、可交接，第二个项目不必从零开始。</p><p style="margin-top:8px;color:var(--ink-3);font-size:11.9px">标准库、字段与文案随包走，不靠个人记忆。</p></div>
+      </div>
+      <div style="margin-top:10px;font-size:11.5px;line-height:1.6;color:var(--ink-3)">四亮点沿用年会汇报口径；“产出成果”中的设计说明生成尚在 V1.1 计划内，见第 12 页边界说明。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 界面 -->
+<section class="slide">
+  <div class="hd"><span><b>三、工作台功能介绍</b>　界面与主线</span><span class="r">三块区域 · 一条主线 · 十张表</span></div>
+  <h2>界面只有三块，操作只有一条主线</h2>
+
+  <div class="body" style="margin-top:16px">
+    <div class="col" style="flex:0 0 300px">
+      <div class="card" style="border-left:3px solid var(--navy);flex:1;display:flex;flex-direction:column;justify-content:center"><h4>表头区</h4><p>项目下拉、新建项目、保存、导入、打印、删除；右侧单位标识进「关于」。</p></div>
+      <div class="card" style="border-left:3px solid var(--navy-3);flex:1;display:flex;flex-direction:column;justify-content:center"><h4>导航区</h4><p>项目总览 + 阶段 1~6。每阶段显示进度与状态：灰点未开始、蓝点进行中、绿点已完成。</p></div>
+      <div class="card" style="border-left:3px solid var(--amber);flex:1;display:flex;flex-direction:column;justify-content:center"><h4>内容区</h4><p>当前阶段的分组填报表。未解锁阶段给出锁定提示与解锁条件，不隐藏、不误导。</p></div>
+    </div>
+
+    <div class="col" style="flex:1 1 auto">
+      <div class="card" style="flex:1;padding:14px 16px">
+        <h4 style="margin-bottom:8px">六个阶段 · 十张填报表</h4>
+        <table>
+          <thead><tr><th style="width:92px">阶段</th><th>填报表</th><th style="width:200px">关键动作</th></tr></thead>
+          <tbody>
+            <tr><td>1 策划</td><td>资料核查 ｜ 项目概况 ｜ 改造策略判定 ｜ 设计依据</td><td class="num">关联资料、7 项判定、生成任务书</td></tr>
+            <tr><td>2 检测鉴定</td><td>检测鉴定</td><td class="num">下达任务书、回填报告结论</td></tr>
+            <tr><td>3 设计</td><td>加固设计（含 PKPM 参数）</td><td class="num">参数归一、写回、校核</td></tr>
+            <tr><td>4 审查论证</td><td>审查论证</td><td class="num">政策性 4 项、技术性 8 项核对</td></tr>
+            <tr><td>5 施工</td><td>技术交底</td><td class="num">自动摘取要点、生成交底记录</td></tr>
+            <tr><td>6 验收</td><td>验收流程 ｜ 竣工资料清单</td><td class="num">四级验收、7 项资料核对</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.1px;color:var(--ink-3);line-height:1.75">十张表的分布：阶段 1 四张，阶段 2~5 各一张，阶段 6 两张。每张表都有必填校验与判定提示，填完才计入阶段完成度。</p>
+      </div>
+      <div style="display:flex;gap:10px">
+        <div class="card" style="flex:1;padding:12px 14px"><h4 style="margin-bottom:6px">时序约束</h4><p>未完成前置阶段不可跳填；必填缺项时弹缺项清单。</p></div>
+        <div class="card" style="flex:1;padding:12px 14px"><h4 style="margin-bottom:6px">例外留痕</h4><p>资料后补可写「例外说明并推进」，记入总览的例外记录，可追溯。</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="note">单文件内嵌 PDF.js、Tesseract.js 与中文识别数据，断网可用；填报数据只落在本机浏览器。</div>
+</section>
+
+<!-- 6 数据一次录入 -->
+<section class="slide">
+  <div class="hd"><span><b>三、工作台功能介绍</b>　数据流转</span><span class="r">填一处，带一片</span></div>
+  <h2>主控信息只录一次，后面靠<em>规则往前带</em></h2>
+
+  <div class="body" style="margin-top:16px;flex-direction:column;gap:12px">
+    <div class="flow">
+      <div class="box"><div class="t">项目概况</div><div class="d">地点 · 年份 · 体系<br>层数 · 高度 · 安全等级</div></div>
+      <div class="ar">→</div>
+      <div class="box"><div class="t">7 项判定</div><div class="d">局部改造条件<br>逐项是／否</div></div>
+      <div class="ar">→</div>
+      <div class="box"><div class="t">改造策略</div><div class="d">局部改造<br>／整体加固</div></div>
+      <div class="ar">→</div>
+      <div class="box"><div class="t">鉴定与年限</div><div class="d">鉴定类型 · 范围<br>A30／B40／C50</div></div>
+      <div class="ar">→</div>
+      <div class="box"><div class="t">参数与依据</div><div class="d">折减系数<br>标准清单</div></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1">
+      <div class="card"><h4>自动判定</h4><ul class="dot">
+        <li>7 项全为「是」→ 局部改造；任一「否」→ 整体加固</li>
+        <li>整体加固：鉴定范围锁定整栋、年限类别锁定</li>
+        <li>局部改造：默认仅委托安全性鉴定</li>
+        <li>未填全时显示「待判定」，后阶段按整体加固保守处理</li>
+      </ul></div>
+      <div class="card"><h4>自动取值</h4><ul class="dot">
+        <li>折减系数：30 年 0.85／40 年 0.90／50 年或不改变 1.00</li>
+        <li>设计依据：四类标准清单 + 按建成年代匹配原执行标准</li>
+        <li>设防烈度与分组：按江苏区县带出初值，须复核</li>
+        <li>基本风压、雪压按地点带出；材料强度优先取检测推定值</li>
+      </ul></div>
+      <div class="card"><h4>自动带入</h4><ul class="dot">
+        <li>建筑概况由阶段 1 带入阶段 2，不重复录入</li>
+        <li>结构类型与材料决定砌体／混凝土／钢三套参数入口</li>
+        <li>阶段 3 可「按前序阶段补全未填项」，只补空项</li>
+        <li>阶段 4 技术性文件按阶段 1 核查结果预填</li>
+      </ul></div>
+      <div class="card"><h4>一致性约束</h4><ul class="dot">
+        <li>结构重要性系数 γ0 三处引用同一来源</li>
+        <li>后续工作年限由阶段 1 主控，阶段 3 不可改</li>
+        <li>改造前后对照逐项标注，打印件自动出对照句</li>
+        <li>年限类别与折减系数、鉴定标准档位联动，改一处全链更新</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="note">所有自动值都是<b>初值与提示</b>：须按现行规范、属地规定、经核实的原始资料复核后采用。</div>
+</section>
+
+<!-- 7 输入 -->
+<section class="slide">
+  <div class="hd"><span><b>三、工作台功能介绍</b>　三种输入</span><span class="r">手工 · 解析 · 继承</span></div>
+  <h2>资料怎么进得来，决定它好不好用</h2>
+
+  <div class="body" style="margin-top:18px;flex-direction:column;gap:12px">
+    <div style="display:flex;gap:22px;flex:1;min-height:0">
+    <div class="col">
+      <div class="card" style="border-top:3px solid var(--navy);flex:1;display:flex;flex-direction:column;justify-content:center">
+        <h4>① 手工录入</h4>
+        <p>按表逐项填，选填项留空不阻断流程；必填项在「完成本阶段」时统一校验。</p>
+        <p style="color:var(--ink-3);font-size:12.2px">适合：新建项目、参数复核、他人成果接续</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--navy-3);flex:1;display:flex;flex-direction:column;justify-content:center">
+        <h4>② 按前序阶段补全</h4>
+        <p>一键把阶段 1、2 的结论补到当前空项，<b>已有内容不覆盖</b>。</p>
+        <p style="color:var(--ink-3);font-size:12.2px">适合：先跳读后补齐、方案反复调整后回填</p>
+      </div>
+    </div>
+
+    <div class="col" style="flex:1.35 1 0">
+      <div class="card" style="border-top:3px solid var(--amber);flex:1;display:flex;flex-direction:column;justify-content:center">
+        <h4>③ 资料解析（本地完成，不联网）</h4>
+        <p>支持 PDF（含文本层）、DOC／DOCX／WPS、TXT 与图片；扫描件自动走中文 OCR。</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-top:10px;font-size:12.4px;color:var(--ink-2)">
+          <div>· 回填项目概况全部字段</div>
+          <div>· 提取鉴定报告名称</div>
+          <div>· 提取报告编号</div>
+          <div>· 提取鉴定结论</div>
+        </div>
+        <div style="margin-top:12px;padding:10px 12px;background:#FBF3E6;border-left:3px solid var(--amber);font-size:12.2px;line-height:1.75;color:#6E4A17">
+          解析结果先弹核对面板：<b>逐项确认后才写入</b>。OCR 会错字、会漏行，结论条文必须与报告原件对照。
+        </div>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)">
+          <div style="font-size:11.5px;letter-spacing:.1em;color:var(--ink-3);margin-bottom:6px">可解析的输入</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <span class="tag" style="font-size:11.4px;padding:2px 7px">PDF（文本层）</span>
+            <span class="tag" style="font-size:11.4px;padding:2px 7px">扫描 PDF（OCR）</span>
+            <span class="tag" style="font-size:11.4px;padding:2px 7px">DOC／DOCX</span>
+            <span class="tag" style="font-size:11.4px;padding:2px 7px">WPS</span>
+            <span class="tag" style="font-size:11.4px;padding:2px 7px">TXT</span>
+            <span class="tag" style="font-size:11.4px;padding:2px 7px">图片 JPG／PNG</span>
+          </div>
+          <p style="margin-top:8px;font-size:11.8px;color:var(--ink-3);line-height:1.7">页数多时分批解析；解析可中途停止，已完成部分保留。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col" style="flex:0 0 248px">
+      <div class="card" style="flex:1;background:#F1F4F7;display:flex;flex-direction:column;justify-content:center">
+        <h4>资料核查那一步在做什么</h4>
+        <p>六类资料逐项选「有／无／不涉及」，选「有」时关联本机原件。</p>
+        <p style="color:var(--ink-3);font-size:12.2px">台账只记文件名、大小、选取时间——浏览器拿不到绝对路径，这是安全限制，也意味着换电脑要重新选取。</p>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:11.8px;line-height:1.9;color:var(--ink-2)">
+          <span style="color:var(--ink-3);letter-spacing:.08em;font-size:11.4px">六类资料</span><br>
+          ① 设计说明／竣工图<br>
+          ② 岩土勘察与试桩报告<br>
+          ③ 历次加固改造资料<br>
+          ④ 检测鉴定报告<br>
+          ⑤ 基础改造补充勘察<br>
+          ⑥ 超限高层专项审查批文
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div style="margin-top:auto;display:flex;align-items:center;gap:20px;background:var(--navy);color:#fff;padding:14px 22px">
+      <div style="flex:0 0 auto;font-size:14.5px;font-weight:700;color:#E7C48C;letter-spacing:.04em">机器读字，人读结论</div>
+      <div style="font-size:12.5px;line-height:1.8;color:#D7E4EF">解析只负责把报告里的字搬进对应的框；结论对不对、能不能用，由设计人对照原件逐条确认——所以核对面板不做「默认通过」。</div>
+    </div>
+  </div>
+  <div class="note">本机关联文件存于浏览器 IndexedDB，不随项目 JSON 一起走；交接项目时需一并移交资料原件。</div>
+</section>
+
+<!-- 8 产出 -->
+<section class="slide">
+  <div class="hd"><span><b>三、工作台功能介绍</b>　产出</span><span class="r">填一次，出八类文件</span></div>
+  <h2>产出物要能直接进流程，不是<em>再抄一遍</em></h2>
+
+  <div class="body" style="margin-top:14px;flex-direction:column;gap:12px">
+    <table>
+      <thead><tr><th style="width:206px">输出物</th><th style="width:118px">格式</th><th style="width:94px">生成位置</th><th>内容要点</th></tr></thead>
+      <tbody>
+        <tr><td>设计任务书</td><td>TXT／DOCX</td><td class="num">阶段 1</td><td>项目概况（含改造前后对照）、设计依据、设计任务与要求</td></tr>
+        <tr><td>检测鉴定任务书</td><td>TXT／DOCX</td><td class="num">阶段 2</td><td>鉴定类型与依据、范围与深度、成果与图纸要求</td></tr>
+        <tr><td>PKPM 总体参数包</td><td>JSON</td><td class="num">阶段 3</td><td>接口可写 19 项、待录入清单、取值域、自检结论</td></tr>
+        <tr><td>模型参数校核表</td><td>Markdown</td><td class="num">阶段 3</td><td>工具取值 ↔ 模型现值逐项比对结论</td></tr>
+        <tr><td>技术交底记录</td><td>DOCX</td><td class="num">阶段 5</td><td>四栏合并、标题逐级编号，先预览后导出</td></tr>
+        <tr><td>审查／验收核对表</td><td>打印／PDF</td><td class="num">阶段 4、6</td><td>要件与资料逐项勾核，可直接随卷</td></tr>
+        <tr><td>数据归档长表</td><td>XLSX</td><td class="num">总览</td><td>阶段 1~3 参数台账，一行一条，15 列</td></tr>
+        <tr><td>项目填报数据</td><td>JSON</td><td class="num">顶部保存</td><td>整项目备份、迁移、交接</td></tr>
+      </tbody>
+    </table>
+
+    <div style="display:flex;gap:12px">
+      <div class="card" style="flex:1;padding:12px 14px"><h4 style="margin-bottom:6px">命名规则</h4><p>统一为「项目名_输出类型_日期」，重名由浏览器加序号，不覆盖既有文件。</p></div>
+      <div class="card" style="flex:1;padding:12px 14px"><h4 style="margin-bottom:6px">归档注意</h4><p>数据归档长表只覆盖阶段 1~3 的参数，审查、交底、验收三张表请随打印件归档。</p></div>
+      <div class="card" style="flex:1;padding:12px 14px"><h4 style="margin-bottom:6px">设计说明</h4><p>V1.0 为预留入口，尚未生成；这是当前最明确的缺口，列为 V1.1 首要项。</p></div>
+    </div>
+  </div>
+  <div class="note">所有导出均为本地生成：浏览器下载，不上传服务器；DOCX 用 Word 2016 及以上或 WPS 打开。</div>
+</section>
+
+<!-- 9 PKPM 写回 -->
+<section class="slide">
+  <div class="hd"><span><b>三、工作台功能介绍</b>　与 PKPM Agent 打通</span><span class="r">参数包 · 写回 · 复核</span></div>
+  <h2>设计参数不再手抄进模型，交给 <em>Agent 写回</em></h2>
+
+  <div class="body" style="margin-top:16px">
+    <div class="col" style="flex:0 0 500px">
+      <div class="card" style="flex:1;border-top:3px solid var(--navy);padding:14px 16px">
+        <h4>工具侧：导出 1 个参数包</h4>
+        <p style="margin-bottom:8px"><span class="k">schema：pkpm-jdjg-params/3</span></p>
+        <table style="font-size:12.2px">
+          <tbody>
+            <tr><td style="width:88px;color:var(--navy)"><b>project</b></td><td>项目信息、层数、高度、建造年份</td></tr>
+            <tr><td style="color:var(--navy)"><b>derivation</b></td><td>鉴定加固类别、改造策略、年限、折减系数</td></tr>
+            <tr><td style="color:var(--navy)"><b>write</b></td><td>接口可写值 19 项，按接口类型输出</td></tr>
+            <tr><td style="color:var(--navy)"><b>writeRows</b></td><td>台账值、来源、备注、类型</td></tr>
+            <tr><td style="color:var(--navy)"><b>manual</b></td><td>界面待录入清单（72 条规则按类型取子集）</td></tr>
+            <tr><td style="color:var(--navy)"><b>enums</b></td><td>接口取值域，供逐字校验</td></tr>
+            <tr><td style="color:var(--navy)"><b>issues</b></td><td>参数自检：须处理／请核对／提示</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12.1px;color:var(--ink-3);line-height:1.7">文件命名「项目名_PKPM总体参数_日期.json」。接口写回表、待录入清单、写回脚本不再单独导出，统一由 Agent 现场生成。</p>
+        <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)">
+          <div style="font-size:11.5px;letter-spacing:.1em;color:var(--ink-3);margin-bottom:6px">导出前的三级自检</div>
+          <table style="font-size:11.9px">
+            <tbody>
+              <tr><td style="width:66px;color:var(--red)"><b>须处理</b></td><td>γ0 三处不一致、层数非整数、枚举越界</td></tr>
+              <tr><td style="color:var(--amber)"><b>请核对</b></td><td>设防烈度与地点不符、年限与折减系数不匹配</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col" style="flex:1 1 auto">
+      <div class="card" style="flex:1;border-top:3px solid var(--amber);padding:14px 16px">
+        <h4>Agent 侧：读包 → 生成变更表 → 写回 → 复核</h4>
+        <div style="display:flex;flex-direction:column;gap:9px;margin-top:6px">
+          <div style="display:flex;gap:10px;align-items:flex-start"><span class="tag dark" style="flex:0 0 26px;text-align:center;padding:2px 0">1</span><div style="font-size:12.6px;line-height:1.7;color:var(--ink-2)">读取 JSON，现场生成接口变更表与界面待录入清单（不再随包下载 .md／.py）</div></div>
+          <div style="display:flex;gap:10px;align-items:flex-start"><span class="tag dark" style="flex:0 0 26px;text-align:center;padding:2px 0">2</span><div style="font-size:12.6px;line-height:1.7;color:var(--ink-2)">逐项调用 <code style="background:#F1F3F5;padding:1px 5px">ModifyProjectPara</code> 写回：数值只认 float／int，枚举按取值域逐字匹配</div></div>
+          <div style="display:flex;gap:10px;align-items:flex-start"><span class="tag dark" style="flex:0 0 26px;text-align:center;padding:2px 0">3</span><div style="font-size:12.6px;line-height:1.7;color:var(--ink-2)">调 <code style="background:#F1F3F5;padding:1px 5px">GetProjectPara()</code> 回读，比对写入结果；不一致项转界面人工录入</div></div>
+          <div style="display:flex;gap:10px;align-items:flex-start"><span class="tag dark" style="flex:0 0 26px;text-align:center;padding:2px 0">4</span><div style="font-size:12.6px;line-height:1.7;color:var(--ink-2)">写回结果留在写回预览里；工具侧参数再改，标记“已过期”，需重新校核</div></div>
+        </div>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)">
+          <div style="font-size:11.5px;letter-spacing:.1em;color:var(--ink-3);margin-bottom:6px">19 项覆盖范围</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <span class="tag" style="font-size:11.5px;padding:2px 7px">结构体系</span>
+            <span class="tag" style="font-size:11.5px;padding:2px 7px">结构主材</span>
+            <span class="tag" style="font-size:11.5px;padding:2px 7px">设防烈度／分组</span>
+            <span class="tag" style="font-size:11.5px;padding:2px 7px">场地类别</span>
+            <span class="tag" style="font-size:11.5px;padding:2px 7px">抗震等级</span>
+            <span class="tag" style="font-size:11.5px;padding:2px 7px">荷载计算信息</span>
+            <span class="tag" style="font-size:11.5px;padding:2px 7px">风压与粗糙度</span>
+            <span class="tag" style="font-size:11.5px;padding:2px 7px">周期折减</span>
+            <span class="tag" style="font-size:11.5px;padding:2px 7px">γ0</span>
+            <span class="tag" style="font-size:11.5px;padding:2px 7px">地下室层数</span>
+          </div>
+        </div>
+        <div style="margin-top:12px;padding:10px 12px;background:#FBF3E6;border-left:3px solid var(--amber);font-size:12.2px;line-height:1.75;color:#6E4A17">
+          <b>不硬写：</b>接口取值域里没有的值、砌体体系类参数、构件级加固做法，一律进待录入清单，由人在 PKPM 界面确认——宁可少写一项，不留一个错值。
+        </div>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div style="border:1px solid var(--line);padding:9px 11px;font-size:11.9px;line-height:1.65;color:var(--ink-2)"><b style="color:var(--navy)">A 层 · 接口可写</b><br>19 项总体参数，Agent 直接改写模型</div>
+          <div style="border:1px solid var(--line);padding:9px 11px;font-size:11.9px;line-height:1.65;color:var(--ink-2)"><b style="color:var(--navy)">B 层 · 界面录入</b><br>72 条规则按结构类型取子集，逐条给依据</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">写回前先清零自检「须处理」：γ0 三处不一致、层数非整数、加固策略与鉴定委托矛盾，都会在这一步被拦住。</div>
+</section>
+
+<!-- 10 校核 -->
+<section class="slide">
+  <div class="hd"><span><b>三、工作台功能介绍</b>　反向校核</span><span class="r">只读比对，不改模型</span></div>
+  <h2>模型里的参数，和台账<em>对不对得上</em></h2>
+
+  <div class="body" style="margin-top:14px;flex-direction:column;gap:12px">
+    <div style="display:flex;gap:16px;flex:1;min-height:0">
+    <div class="col" style="flex:1 1 auto">
+      <div class="card" style="padding:14px 16px">
+        <h4>三种取数方式</h4>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px">
+          <div style="border:1px solid var(--line);padding:10px 12px;font-size:12.2px;line-height:1.7;color:var(--ink-2)"><b style="color:var(--navy)">① 文件</b><br>让 Agent 把 GetProjectPara() 导出成 .json，选文件导入</div>
+          <div style="border:1px solid var(--line);padding:10px 12px;font-size:12.2px;line-height:1.7;color:var(--ink-2)"><b style="color:var(--navy)">② 粘贴</b><br>把快照 JSON 直接贴进文本框，点开始校核</div>
+          <div style="border:1px solid var(--line);padding:10px 12px;font-size:12.2px;line-height:1.7;color:var(--ink-2)"><b style="color:var(--navy)">③ 交给 Agent</b><br>复制校核请求，在会话里执行，结果贴回对话</div>
+        </div>
+      </div>
+
+      <div class="card" style="flex:1;margin-top:10px;padding:14px 16px">
+        <h4>比对规则与四类结论</h4>
+        <table style="font-size:12.3px">
+          <thead><tr><th style="width:130px">结论</th><th>含义</th><th style="width:290px">通常怎么处理</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--green)"><b>一致</b></td><td>工具取值与模型现值相同</td><td class="num">无需动作</td></tr>
+            <tr><td style="color:var(--red)"><b>不一致</b></td><td>两者均有值但不同（数值 1e-6 容差、枚举逐字）</td><td class="num">判断改工具参数，还是按导出值改模型</td></tr>
+            <tr><td style="color:var(--amber)"><b>模型无此项</b></td><td>工具要求写，模型快照里没有该键</td><td class="num">检查接口名称或版本，转人工录入</td></tr>
+            <tr><td style="color:var(--ink-3)"><b>工具不写</b></td><td>模型有值、工具侧未取值</td><td class="num">沿用模型原值，在备注中记明</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:10px">校核结束可导出「PKPM 模型参数校核表 .md」，随设计说明或校核记录归档。</p>
+      </div>
+    </div>
+
+    <div class="col" style="flex:0 0 268px">
+      <div class="card" style="flex:1;background:#EEF3F7;border-color:#D7E2EA">
+        <h4>为什么校核要独立于写回</h4>
+        <p>写回是“我认为应该是什么”，校核是“模型现在是什么”。两件事混在一起，错了也看不出来。</p>
+        <p>所以校核做成<b>只读</b>：只出差异表，改哪一边由人决定，工具不替你做主。</p>
+        <p style="color:var(--ink-3);font-size:12.2px">离线页读不到 PKPM 工程，校核对象始终是<b>参数快照</b>。</p>
+      </div>
+    </div>
+    </div>
+
+    <div style="margin-top:auto;display:flex;align-items:center;gap:20px;background:#EEF3F7;border:1px solid #D7E2EA;padding:14px 20px">
+      <div style="flex:0 0 auto;font-size:11.5px;letter-spacing:.1em;color:var(--navy);font-weight:700">四个时点必须校核</div>
+      <div style="font-size:12.4px;line-height:1.75;color:var(--ink-2)">接续他人模型 · 方案变更后 · 报审前 · 交付前。参数改一次，就重校一次——校核结果会标记过期，提醒你重跑。</div>
+    </div>
+  </div>
+  <div class="note">典型用途：接续他人模型、方案变更后复核、报审前自查、交付前参数一致性检查。</div>
+</section>
+
+<!-- 11 效率 -->
+<section class="slide">
+  <div class="hd"><span><b>三、工作台功能介绍</b>　效率</span><span class="r">口径：院内经验估算</span></div>
+  <h2>省下来的不是打字时间，是<em>来回找依据</em>的时间</h2>
+
+  <div class="body" style="margin-top:16px;flex-direction:column;gap:12px">
+    <div style="display:flex;gap:12px">
+      <div class="card" style="flex:0 0 356px;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:20px 22px">
+        <div>
+          <div style="font-size:11.5px;letter-spacing:.12em;color:var(--ink-3)">单项目 · 流程与文档工时</div>
+          <div class="stat" style="margin-top:6px"><span class="v">18.7</span><span class="u">→</span><span class="v" style="color:var(--amber)">5.1</span><span class="u">人时</span></div>
+        </div>
+        <div style="display:flex;gap:16px;align-items:baseline;border-top:1px solid var(--line);padding-top:10px">
+          <div><div style="font-size:23px;font-weight:800;color:var(--green)">−73%</div><div style="font-size:11.5px;color:var(--ink-3)">工时降幅</div></div>
+          <div><div style="font-size:23px;font-weight:800;color:var(--navy)">13.6</div><div style="font-size:11.5px;color:var(--ink-3)">人时／项目</div></div>
+          <div><div style="font-size:23px;font-weight:800;color:var(--navy)">0.6</div><div style="font-size:11.5px;color:var(--ink-3)">人日（原 2.3）</div></div>
+        </div>
+        <div style="font-size:11.3px;color:var(--ink-3);line-height:1.6;border-top:1px solid var(--line);padding-top:8px">六阶段合计；1 名设计人员折算。仅统计流程梳理与文档编制。</div>
+      </div>
+
+      <div class="card" style="flex:1 1 auto;padding:16px 18px">
+        <h4>三个真实场景</h4>
+        <table style="font-size:12.5px">
+          <thead><tr><th style="width:216px">场景</th><th style="width:140px">改前</th><th style="width:112px">改后</th><th>省在哪</th></tr></thead>
+          <tbody>
+            <tr><td>方案变更／报审退回后重编</td><td class="num">3.5 h</td><td class="num" style="color:var(--amber)">0.3 h</td><td>任务书与参数由填报数据重出，不重抄</td></tr>
+            <tr><td>同类型第二栋（模板复用）</td><td class="num">18.7 h</td><td class="num" style="color:var(--amber)">3.5 h</td><td>项目 JSON 复用，只改差异项</td></tr>
+            <tr><td>参数不一致返工</td><td class="num">0.5~1 次／项目</td><td class="num" style="color:var(--amber)">基本消除</td><td>主控字段单一来源，PKPM 校核兜底</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1">
+      <div class="card" style="padding:16px 18px;display:flex;flex-direction:column;justify-content:center"><h4>口径不再各写一套</h4><p>项目概况、结构体系、后续年限只录一次，后阶段继承并锁定；改造前后逐项对照。</p><p style="margin-top:10px;font-size:11.4px;color:var(--ink-3)">对应：项目概况 · 7 项判定 · 设计依据</p></div>
+      <div class="card" style="padding:16px 18px;display:flex;flex-direction:column;justify-content:center"><h4>文书不再手工誊抄</h4><p>任务书、交底记录、归档表由填报数据直接生成，改一次方案重出一次文件。</p><p style="margin-top:10px;font-size:11.4px;color:var(--ink-3)">对应：设计任务书 · 交底记录 · 归档长表</p></div>
+      <div class="card" style="padding:16px 18px;display:flex;flex-direction:column;justify-content:center"><h4>参数核得住</h4><p>19 项接口参数归一后写回模型，再用只读校核确认，不靠眼睛逐项对。</p><p style="margin-top:10px;font-size:11.4px;color:var(--ink-3)">对应：参数包 · 写回预览 · 只读校核</p></div>
+    </div>
+  </div>
+  <div class="note"><b>口径说明：</b>仅统计流程梳理与文档编制工时，不含结构计算、施工图绘制、现场检测鉴定；数值为院内经验估算，不是承诺值，各院人员结构与项目复杂度不同，应自行测算。</div>
+</section>
+
+<!-- 12 边界 -->
+<section class="slide">
+  <div class="hd"><span><b>四、分享</b>　边界与责任</span><span class="r">先把不能做的说清楚</span></div>
+  <h2>它不替你做判断，只替你<em>把依据摆齐</em></h2>
+
+  <div class="body" style="margin-top:16px;flex-direction:column;gap:12px">
+    <div style="display:flex;gap:12px;align-items:flex-start">
+      <div class="col">
+        <div class="card" style="border-top:3px solid var(--green);padding:20px 20px 18px">
+          <h4>它能做</h4>
+          <ul class="dot">
+            <li>推进流程、卡住缺项、记录例外</li>
+            <li>统一口径、自动带入、生成文书初稿</li>
+            <li>把设计参数归一成 PKPM 参数包并校核</li>
+            <li>解析资料，提取鉴定报告名称、编号、结论</li>
+            <li>导出任务书、交底记录、归档表，减少誊抄</li>
+            <li>把全过程留成可归档、可交接的数据</li>
+          </ul>
+          <p style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:11.6px;color:var(--ink-3);line-height:1.7">工具负责搬运、比对、留痕；判断与签字始终在人。</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card" style="border-top:3px solid var(--red);padding:20px 20px 18px">
+          <h4>它不能做</h4>
+          <ul class="dot">
+            <li>不做结构计算，不出计算书</li>
+            <li>不替代检测鉴定结论与专家论证</li>
+            <li>不替代施工图审查与属地报审要求</li>
+            <li>不判断加固方案是否安全、经济、可施工</li>
+            <li>不代替现场踏勘与实测数据</li>
+            <li>不保证内置标准永远是最新版本</li>
+          </ul>
+          <p style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:11.6px;color:var(--ink-3);line-height:1.7">这些事只能由有资格的人、按有效规范、看真实资料来做。</p>
+        </div>
+      </div>
+      <div class="col" style="flex:1.2 1 0">
+        <div class="card" style="border-top:3px solid var(--amber);padding:20px 20px 18px">
+          <h4>V1.0 的已知缺口</h4>
+          <table style="font-size:12.2px">
+            <tbody>
+              <tr><td style="width:104px;color:var(--amber)"><b>设计说明生成</b></td><td>按钮为预留入口，尚未实现，列为 V1.1 首要项</td></tr>
+              <tr><td style="color:var(--ink-3)"><b>归档范围</b></td><td>XLSX 长表仅含阶段 1~3 参数，审查／交底／验收随打印件归档</td></tr>
+              <tr><td style="color:var(--ink-3)"><b>协同</b></td><td>无云端同步、无多人并发，靠 JSON 导出交接</td></tr>
+              <tr><td style="color:var(--ink-3)"><b>解析</b></td><td>OCR 受扫描质量影响，结果一律按草稿处理</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12.2px;color:var(--ink-2)"><b style="color:var(--navy)">责任落点：</b>自动判定、自动带入、内置标准都只是提示与初值，一切结论由项目负责人按现行有效规范、属地规定与经核实的原始资料复核后确定。</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:48px 1fr;gap:7px 12px;align-items:baseline;background:#F3F1EA;border:1px solid var(--line);padding:13px 16px;font-size:12.3px;line-height:1.75;color:var(--ink-2)">
+      <b style="color:var(--green)">适用</b>
+      <span>砖混／砌体、混凝土框架与框剪、钢结构厂房与多层；有原图纸或可复原、需要走「鉴定—设计—审查—施工—验收」全流程的改造项目。</span>
+      <b style="color:var(--red)">不适用</b>
+      <span>新建项目、桥梁隧道等非建筑结构、整体拆除重建，以及只需出一份计算书的单项复核。</span>
+    </div>
+
+    <div style="margin-top:auto;background:var(--navy);color:#fff;padding:16px 22px;display:flex;align-items:center;gap:22px">
+      <div style="flex:0 0 auto;font-size:15px;font-weight:700;letter-spacing:.04em;color:#E7C48C">判断权在人</div>
+      <div style="font-size:12.8px;line-height:1.8;color:#D7E4EF">工具只回答「依据在哪里、参数叫什么、文件缺哪页」，不回答「这个方案可不可以」。后者是注册结构工程师的签字责任，任何工具都接不过去。</div>
+    </div>
+  </div>
+  <div class="note">把边界写在发布文件里，比写在免责声明里更有效——用户知道哪里该停，才敢在别处放心用。</div>
+</section>
+
+<!-- 13 开源 -->
+<section class="slide">
+  <div class="hd"><span><b>四、分享</b>　获取与共创</span><span class="r">MIT · 免费 · 不限节点</span></div>
+  <h2>代码与文档全部公开，<em>一起把它改得更准</em></h2>
+
+  <div class="body" style="margin-top:16px">
+    <div class="col" style="flex:1.1 1 0">
+      <div class="card" style="flex:1;border-top:3px solid var(--navy)">
+        <h4>开源与免费</h4>
+        <p>MIT 许可，无授权费、不限节点数；单文件分发，拷进内网即可用。你补过的一条规范、踩过的一个坑，都可以成为下一个人的捷径。</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <span class="tag">MIT License</span><span class="tag">离线运行</span><span class="tag">免注册</span><span class="tag">不限节点</span><span class="tag">可二次开发</span>
+        </div>
+        <p style="margin-top:12px;font-size:12.2px;color:var(--ink-3)">著作权人：江苏省城市规划设计研究院有限公司。内嵌 PDF.js、Tesseract.js 按 Apache-2.0 分发。</p>
+        <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)">
+          <div style="font-size:11.5px;letter-spacing:.1em;color:var(--ink-3);margin-bottom:8px">四种参与方式</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div style="border:1px solid var(--line);padding:10px 12px;font-size:12.1px;line-height:1.65;color:var(--ink-2)"><b style="color:var(--navy)">报问题</b><br>哪一步卡住、哪个字段说不清</div>
+            <div style="border:1px solid var(--line);padding:10px 12px;font-size:12.1px;line-height:1.65;color:var(--ink-2)"><b style="color:var(--navy)">提需求</b><br>你们院最费时间的那一步</div>
+            <div style="border:1px solid var(--line);padding:10px 12px;font-size:12.1px;line-height:1.65;color:var(--ink-2)"><b style="color:var(--navy)">补规范</b><br>地方标准、审查要点、条文出处</div>
+            <div style="border:1px solid var(--line);padding:10px 12px;font-size:12.1px;line-height:1.65;color:var(--ink-2)"><b style="color:var(--navy)">改代码</b><br>单文件无构建，改完即可用</div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:10px;padding:14px 16px">
+        <h4>数据不出本机</h4>
+        <p>填报内容只保存在浏览器本地，不上传任何服务器，断网也能正常使用；换电脑用「保存」导出 JSON 迁移。</p>
+      </div>
+    </div>
+
+    <div class="col" style="flex:0 0 424px">
+      <div class="card" style="flex:1;padding:20px">
+        <h4 style="margin-bottom:12px">获取与反馈</h4>
+        <dl class="kv" style="grid-template-columns:72px 1fr">
+          <dt>代码仓库</dt><dd>github.com/bragon1213</dd>
+          <dt>在线体验</dt><dd>仓库 Pages 页面，浏览器直接打开</dd>
+          <dt>问题反馈</dt><dd>仓库 Issues，附浏览器版本、操作步骤、脱敏后的项目 JSON</dd>
+          <dt>补充规范</dt><dd>欢迎提交地方标准、审查要点与条文出处</dd>
+          <dt>邮箱</dt><dd>10173097@qq.com</dd>
+        </dl>
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:12.4px;line-height:1.8;color:var(--ink-2)">
+          已在用？把「哪一步最费时间」告诉我们就行——下一版优先改那里。
+        </div>
+        <dl class="kv" style="grid-template-columns:68px 1fr;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+          <dt>运行要求</dt><dd>Chrome／Edge 88+，不支持 IE</dd>
+          <dt>文件体积</dt><dd>约 8 MB，依赖全部内嵌</dd>
+          <dt>数据位置</dt><dd>本机浏览器 localStorage</dd>
+          <dt>许可</dt><dd>MIT（内嵌组件 Apache-2.0）</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <div class="note">本页不印二维码：发布文件会长期流转，链接与二维码容易失效，以仓库地址与邮箱为准。</div>
+</section>
+
+<!-- 14 结语 -->
+<section class="slide closing">
+  <div class="q">AI 不会替代专业技术人员<br>但会<span>重塑行业生产方式</span></div>
+  <div class="s">以专业判断为根，以 AI 工具为翼。<br>把 AI 融进加固改造设计的全流程，推动行业规范化、精细化、智能化。</div>
+  <div class="sign">宋　滔　｜　江苏省城市规划设计研究院有限公司　｜　2026.12</div>
+</section>
+
+</div>
+<div id="hint">← → 翻页　·　F 全屏　·　Home 首页　·　打印可存 PDF</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var i=0, stage=document.getElementById('stage'), bar=document.getElementById('bar');
+
+  function fit(){
+    var k=Math.min(window.innerWidth/1280, window.innerHeight/720)*0.96;
+    stage.style.transform='translate(-50%,-50%) scale('+k+')';
+  }
+  function show(n){
+    if(n<0) n=0; if(n>slides.length-1) n=slides.length-1;
+    slides.forEach(function(s,k){ s.classList.toggle('on',k===n); });
+    i=n;
+    bar.style.width=((n+1)/slides.length*100)+'%';
+    if(history.replaceState) history.replaceState(null,'','#'+(n+1));
+  }
+  function fromHash(){
+    var m=/^#(\d+)$/.exec(location.hash||'');
+    return m?Math.min(parseInt(m[1],10)-1,slides.length-1):0;
+  }
+  window.addEventListener('resize',fit);
+  window.addEventListener('hashchange',function(){ show(fromHash()); });
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k===' '||k==='PageDown'){ e.preventDefault(); show(i+1); }
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){ e.preventDefault(); show(i-1); }
+    else if(k==='Home'){ e.preventDefault(); show(0); }
+    else if(k==='End'){ e.preventDefault(); show(slides.length-1); }
+    else if(k==='f'||k==='F'){
+      if(!document.fullscreenElement){ if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
+      else if(document.exitFullscreen){ document.exitFullscreen(); }
+    }
+  });
+  document.addEventListener('click',function(e){
+    if(e.target.closest('a,button,code')) return;
+    var x=e.clientX/window.innerWidth;
+    if(x>0.74) show(i+1); else if(x<0.14) show(i-1);
+  });
+  fit(); show(fromHash());
+})();
+</script>
+</body>
+</html>

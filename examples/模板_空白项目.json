@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "projects": [
+    {
+      "id": "p_template_blank_001",
+      "created": "2025-11-27T09:00:00.000Z",
+      "updated": "2025-11-27T09:00:00.000Z",
+      "stage": 0,
+      "closed": false,
+      "data": {},
+      "exceptions": []
+    }
+  ]
+}
