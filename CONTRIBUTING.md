@@ -19,6 +19,8 @@
 
 **没有构建步骤**：不需要 npm、webpack、TypeScript 编译。用编辑器修改 HTML，浏览器刷新即可生效。
 
+**双仓库同步**：主仓库在 GitHub（`bragon1213/reinforced-design-workbench`），Gitee 为同步镜像（`bragon/reinforced-design-workbench`，国内访问更快）。提交以 GitHub 为准，合并后由维护者推送 Gitee；两边的 Tag 与发行版保持一致，不同步分支差异。
+
 ---
 
 ## 二、开发环境
